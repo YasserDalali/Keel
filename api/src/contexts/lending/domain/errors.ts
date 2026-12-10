@@ -2,7 +2,7 @@ import { DomainError } from "../../../shared/errors";
 
 // Ubiquitous language of failures in lending. Each has a stable `code` the interface layer maps to a response.
 export class InvalidLoanTerms extends DomainError {
-  constructor() { super("invalid_terms", "amount and termMonths must be positive"); }
+  constructor() { super("invalid_terms", "amount must be positive and termMonths must be a positive whole number"); }
 }
 export class LoanNotFound extends DomainError {
   constructor() { super("loan_not_found", "Loan not found"); }

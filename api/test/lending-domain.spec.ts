@@ -49,6 +49,9 @@ describe("LoanTerms", () => {
     expect(() => LoanTerms.of(Money.fromDollars(100), 0.05, 0)).toThrow(InvalidLoanTerms);
     expect(() => LoanTerms.of(Money.fromDollars(100), 0.05, NaN)).toThrow(InvalidLoanTerms);
   });
+  it("refuses a term that is not a whole number of months", () => {
+    expect(() => LoanTerms.of(Money.fromDollars(100), 0.05, 2.5)).toThrow(InvalidLoanTerms);
+  });
 });
 
 describe("DepositPolicy", () => {

@@ -11,7 +11,7 @@ export class LoanTerms {
   ) {}
 
   static of(principal: Money, flatRate: number, termMonths: number): LoanTerms {
-    if (!principal.isPositive() || !(termMonths > 0) || !Number.isFinite(termMonths) || !(flatRate >= 0)) throw new InvalidLoanTerms();
+    if (!principal.isPositive() || !Number.isInteger(termMonths) || termMonths < 1 || !(flatRate >= 0)) throw new InvalidLoanTerms();
     return new LoanTerms(principal, flatRate, termMonths);
   }
 
