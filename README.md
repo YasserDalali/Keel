@@ -1,3 +1,9 @@
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/header.png"/><img src="docs/readme/light/header.png" width="100%" alt="Keel: small business loans, serverless on Cloudflare, built with Domain-Driven Design."/></picture>
+
+</div>
+
 <a href="docs/design-system.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/hero-dark.png"><img alt="Keel: small business loans, serverless on Cloudflare, built with Domain-Driven Design. An exploded drawing of three layers: edge, worker and bindings." src="docs/images/readme/hero.png" width="100%"></picture></a>
 
 <p align="center">
