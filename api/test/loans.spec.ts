@@ -93,6 +93,24 @@ describe("POST /api/loans", () => {
     expect(res.status).toBe(400);
   });
 
+  it("rejects a fractional term with 400", async () => {
+    const borrowerId = crypto.randomUUID();
+    await insertTestUser(borrowerId, "fractional-term@example.com", "borrower");
+    const headers = await authHeaderFor(borrowerId, "borrower");
+
+    const res = await app.request(
+      "/api/loans",
+      {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: 1200, termMonths: 2.5 }),
+      },
+      env
+    );
+
+    expect(res.status).toBe(400);
+  });
+
   it("returns 403 when user has no KYC-approved profile", async () => {
     const userId = crypto.randomUUID();
     await insertTestUser(userId, `kyc-gate-${userId}@test.com`, "borrower");
